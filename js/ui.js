@@ -8,6 +8,7 @@ const app = $('#app');
 const validOuts = it => state.tool.outs.filter(o => route(it.ext, o, it.anim));
 const pickOut = it => { const v = validOuts(it); return v.includes(state.outFmt) ? state.outFmt : v[0] || ''; };
 const toolsOf = c => TOOLS.filter(t => t.cat === c);
+const mediaAliasHref = a => toolHref(a.toolId) + '?from=' + encodeURIComponent(a.from) + '&to=' + encodeURIComponent(a.to);
 function setupHeader() {
   const top = $('#top'), btns = [...top.querySelectorAll('.nav-btn')]; let open = null;
   const close = () => { open = null; btns.forEach(b => { b.classList.remove('on'); b.setAttribute('aria-expanded', 'false'); }); top.querySelectorAll('.mega').forEach(m => { m.hidden = true; }); };
@@ -31,10 +32,16 @@ function setupHeader() {
     const SYN = { reduce: 'compress', shrink: 'compress', smaller: 'compress', photo: 'image', picture: 'image', pic: 'image', movie: 'video', film: 'video', song: 'audio', music: 'audio', combine: 'merge', join: 'merge', whatsapp: 'compress', jpeg: 'jpg' };
     const words = s.split(/\s+/).filter(Boolean).map(w => SYN[w] || w);
     const hay = t => (t.name + ' ' + t.desc + ' ' + (t.ins || []).join(' ') + ' ' + (t.outs || []).join(' ')).toLowerCase();
-    let m = TOOLS.filter(t => hay(t).includes(s)); if (!m.length) m = TOOLS.filter(t => { const x = hay(t); return words.every(w => x.includes(w)); });
-    m = m.slice(0, 8);
+    const aliasHay = a => (a.name + ' ' + a.from + ' ' + a.to).toLowerCase();
+    let aliases = MEDIA_SEARCH_ALIASES.filter(a => aliasHay(a).includes(s));
+    if (!aliases.length) aliases = MEDIA_SEARCH_ALIASES.filter(a => { const x = aliasHay(a); return words.every(w => x.includes(w)); });
+    let tools = TOOLS.filter(t => hay(t).includes(s));
+    if (!tools.length) tools = TOOLS.filter(t => { const x = hay(t); return words.every(w => x.includes(w)); });
+    const links = [...aliases.map(a => ({ name: a.name, href: mediaAliasHref(a) })), ...tools.map(t => ({ name: t.name, href: toolHref(t.id) }))];
+    const seen = new Set();
+    const results = links.filter(x => { const key = x.name.toLowerCase(); if (seen.has(key)) return false; seen.add(key); return true; }).slice(0, 8);
     const POP = ['image-converter', 'image-compressor', 'pdf-merge', 'video-converter'].map(id => TOOLS.find(t => t.id === id)).filter(Boolean);
-    sug.replaceChildren(...(m.length ? m.map(t => h('a', { href: toolHref(t.id) }, t.name)) : [h('div', { class: 'note', style: 'padding:8px' }, 'Nothing found for \u201c' + q.value.trim() + '\u201d. Popular tools:'), ...POP.map(t => h('a', { href: toolHref(t.id) }, t.name))])); sug.hidden = false;
+    sug.replaceChildren(...(results.length ? results.map(x => h('a', { href: x.href }, x.name)) : [h('div', { class: 'note', style: 'padding:8px' }, 'Nothing found for \u201c' + q.value.trim() + '\u201d. Popular tools:'), ...POP.map(t => h('a', { href: toolHref(t.id) }, t.name))])); sug.hidden = false;
   });
   q.addEventListener('keydown', e => { if (e.key === 'Enter') { const a = sug.querySelector('a'); if (a) location.href = a.getAttribute('href'); } });
   document.addEventListener('keydown', e => { if (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) { e.preventDefault(); q.focus(); } });
@@ -45,10 +52,34 @@ const PAGE_TOOL = document.body.dataset.tool || '';
 function router() {
   if (!app) return; /* info pages (about, privacy, blog...) have no tool area */
   if (cleanup) { cleanup(); cleanup = null; } dropHook = null; app.style.maxWidth = ''; clearQueue();
-  const id = PAGE_TOOL || (location.hash.match(/^#\/?([\w-]+)/) || [])[1], t = TOOLS.find(x => x.id === id), hs = $('#homeStatic');
+  const id = PAGE_TOOL || (location.hash.match(/^#\/?([\w-]+)/) || [])[1], hs = $('#homeStatic');
+  let t = TOOLS.find(x => x.id === id);
+  const params = new URLSearchParams(location.search);
+  if (t && (params.has('from') || params.has('to'))) {
+    const requestedFrom = (params.get('from') || '').toLowerCase(), requestedTo = (params.get('to') || '').toLowerCase();
+    const from = nx(requestedFrom), to = nx(requestedTo);
+    const inputFormats = t.ins.filter(x => nx(x) === from), outputFormat = t.outs.find(x => nx(x) === to);
+    if (!params.has('from') || !params.has('to') || !inputFormats.length || !outputFormat || !route(from, to, t.anim)) {
+      const error = new Error('Unsupported media conversion requested: ' + requestedFrom + ' to ' + requestedTo);
+      console.error(error);
+      if (hs) { hs.hidden = true; app.hidden = false; }
+      app.replaceChildren(h('div', { class: 'card pad' }, h('p', null, 'That conversion is not supported by this tool.'), h('a', { href: toolHref(id) }, 'Open the standard converter')));
+      return;
+    }
+    t = { ...t, name: `${requestedFrom.toUpperCase()} to ${requestedTo.toUpperCase()}`, desc: `Convert ${requestedFrom.toUpperCase()} files to ${requestedTo.toUpperCase()} in your browser.`, ins: inputFormats, outs: [outputFormat], def: outputFormat, searchAlias: { from: requestedFrom, to: requestedTo } };
+  }
   if (!t) { if (hs) { hs.hidden = false; app.hidden = true; app.replaceChildren(); document.title = hs.dataset.title || document.title; } return; }
   if (hs) { hs.hidden = true; app.hidden = false; }
-  window.scrollTo(0, 0); if (!PAGE_TOOL) document.title = t.name + ' - Converter Lab';
+  window.scrollTo(0, 0); if (!PAGE_TOOL || t.searchAlias) document.title = t.name + ' - Converter Lab';
+  if (PAGE_TOOL && t.searchAlias) {
+    const heading = document.querySelector('.tt'), intro = document.querySelector('.lead'), crumb = document.querySelector('.crumbs li:last-child span');
+    const meta = document.querySelector('meta[name="description"]'), guide = document.querySelector('article.seo');
+    if (heading) heading.textContent = t.name;
+    if (intro) intro.textContent = t.desc;
+    if (crumb) crumb.textContent = t.name;
+    if (meta) meta.content = t.desc;
+    if (guide) guide.hidden = true;
+  }
   const V = { unit: renderUnit, time: renderTime, zip: renderZip, flip: x => renderEditor(x, COLOR_CFG), resize: x => renderEditor(x, RESIZE_CFG), bgrm: x => renderEditor(x, BG_CFG), round: x => renderEditor(x, ROUND_CFG), crop: renderCropper, paint: renderPaint, ...EXTRA_VIEWS };
   if (t.view) { if (!V[t.view]) { app.replaceChildren(h('div', { class: 'card pad' }, 'This tool is not available in this build.')); return; } V[t.view](t); } else renderTool(t);
   if (PAGE_TOOL) app.querySelectorAll(':scope > .crumb, :scope > h1.tt, :scope > .sub').forEach(n => n.remove()); /* the static page already shows the breadcrumb, h1 and intro */
@@ -86,9 +117,13 @@ function renderTool(tool) {
   const inp = h('input', { type: 'file', multiple: true, hidden: true, accept: acc(tool.ins), onchange: e => { addFiles([...e.target.files]); e.target.value = ''; } });
   const drop = h('label', { class: 'drop', id: 'drop', tabindex: 0, onkeydown: e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); inp.click(); } } }, inp, h('b', null, 'Drop files here or click to browse'), h('small', null, 'Accepted: ' + tool.ins.join(', ') + '  -  you can also paste from the clipboard'));
   const outSel = h('select', { id: 'outSel', onchange: e => { state.outFmt = e.target.value; state.items.forEach(it => { if (it.status !== 'working' && !it.userOut) { const n = pickOut(it); if (n !== it.out) { it.out = n; resetItem(it); } } }); renderOptions(); refreshUI(); } }, tool.outs.map(o => h('option', { value: o, selected: o === tool.def }, o.toUpperCase())));
+  const related = tool.searchAlias ? [
+    ...MEDIA_SEARCH_ALIASES.filter(a => nx(a.from) === nx(tool.searchAlias.from) && nx(a.to) !== nx(tool.searchAlias.to)).slice(0, 5),
+    ...MEDIA_SEARCH_ALIASES.filter(a => nx(a.to) === nx(tool.searchAlias.to) && nx(a.from) !== nx(tool.searchAlias.from)).slice(0, 3)
+  ].map(a => h('a', { class: 'chip', href: mediaAliasHref(a) }, a.name)) : toolsOf(tool.cat).filter(t => t.id !== tool.id).slice(0, 8).map(t => h('a', { class: 'chip', href: toolHref(t.id) }, t.name));
   const side = h('aside', { class: 'card side' }, h('label', { class: 'fld' }, h('span', { class: 'lbl' }, 'Convert to'), outSel), h('div', { id: 'opts' }),
     h('div', { class: 'note' }, 'Runs entirely in your browser. Nothing is uploaded, and every library and the video/audio engine are bundled with this site, so no outside downloads are needed.'),
-    h('div', { class: 'chips' }, toolsOf(tool.cat).filter(t => t.id !== tool.id).slice(0, 8).map(t => h('a', { class: 'chip', href: toolHref(t.id) }, t.name))));
+    h('div', { class: 'chips' }, related));
   const bar = h('div', { class: 'actions topbar' }, h('button', { class: 'btn pri', id: 'goBtn', onclick: runAll }, 'Convert'), h('button', { class: 'btn', id: 'stopBtn', hidden: true, onclick: stopAll }, 'Cancel'), h('button', { class: 'btn', id: 'zipBtn', onclick: downloadAll }, 'Download all'), h('button', { class: 'btn', id: 'clrBtn', onclick: () => { clearQueue(); refreshUI(); } }, 'Clear'), h('span', { class: 'note', id: 'summ' }));
   app.replaceChildren(h('div', { class: 'crumb' }, h('a', { href: '#/' }, 'Home'), ' / ', cat.name), h('h1', { class: 'tt' }, tool.name), h('p', { class: 'sub' }, tool.desc), h('div', { class: 'ws' }, h('div', null, drop, bar, h('div', { id: 'queue', style: 'margin-top:14px' }), h('div', { id: 'results' })), side));
   renderOptions(true); refreshUI(); if (pendingFiles) { const f = pendingFiles; pendingFiles = null; addFiles(f); }

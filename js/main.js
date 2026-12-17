@@ -8,6 +8,13 @@ document.addEventListener('drop', e => { e.preventDefault(); const d = $('#drop'
 document.addEventListener('paste', e => { const f = [...(e.clipboardData ? e.clipboardData.files : [])]; if (f.length && state.tool) addFiles(f); });
 setupHeader(); initHome(); window.addEventListener('hashchange', router); router();
 
+(() => {
+  const script = document.createElement('script');
+  script.src = ROOT + 'js/cookie-consent.js';
+  script.onerror = () => console.error('Could not load the cookie-choice notice.');
+  document.head.append(script);
+})();
+
 /* offline support: cache pages and libraries after first use (http/https only) */
 if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) window.addEventListener('load', () => { navigator.serviceWorker.register(ROOT + 'sw.js').catch(() => {}); });
 
