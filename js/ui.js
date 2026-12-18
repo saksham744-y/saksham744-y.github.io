@@ -11,6 +11,13 @@ const toolsOf = c => TOOLS.filter(t => t.cat === c);
 const mediaAliasHref = a => toolHref(a.toolId) + '?from=' + encodeURIComponent(a.from) + '&to=' + encodeURIComponent(a.to);
 function setupHeader() {
   const top = $('#top'), btns = [...top.querySelectorAll('.nav-btn')]; let open = null;
+  for (const link of document.querySelectorAll('.foot a[href$="tools.html"], .mega-foot a[href$="tools.html"]')) {
+    const label = link.textContent.trim();
+    if (!label.startsWith('All tools tools')) continue;
+    const strong = link.querySelector('strong');
+    if (strong) strong.textContent = 'All tools';
+    else link.textContent = 'All tools' + label.slice('All tools tools'.length);
+  }
   const unitGroup = MENU.find(menu => menu.id === 'convert').groups.find(group => group.main === 'unit-converter');
   const unitHeading = [...top.querySelectorAll('.mhead')].find(link => link.getAttribute('href').endsWith('unit-converter.html'));
   if (unitHeading && unitGroup.shortcuts) {
@@ -38,7 +45,7 @@ function setupHeader() {
   }
   const close = () => { open = null; btns.forEach(b => { b.classList.remove('on'); b.setAttribute('aria-expanded', 'false'); }); top.querySelectorAll('.mega').forEach(m => { m.hidden = true; }); };
   const show = id => { close(); const b = btns.find(x => x.dataset.menu === id), m = $('#mega-' + id); if (!b || !m) return; open = id; b.classList.add('on'); b.setAttribute('aria-expanded', 'true'); m.hidden = false; };
-  btns.forEach(b => { b.addEventListener('click', () => open === b.dataset.menu ? close() : show(b.dataset.menu)); b.addEventListener('mouseenter', () => { if (matchMedia('(hover:hover)').matches) show(b.dataset.menu); }); });
+  btns.forEach(b => { b.addEventListener('click', () => open === b.dataset.menu ? close() : show(b.dataset.menu)); b.addEventListener('mouseenter', () => { if (innerWidth > 900 && matchMedia('(hover:hover)').matches) show(b.dataset.menu); }); });
   top.addEventListener('mouseleave', () => { if (matchMedia('(hover:hover)').matches) close(); });
   document.addEventListener('click', e => { if (!e.target.closest('#top')) close(); });
   const tg = $('#navToggle');
