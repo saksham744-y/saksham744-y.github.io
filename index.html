@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="css/pdf.css">
 <link rel="stylesheet" href="css/imgtools.css">
 <link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/demo.css">
 <script>try{var t=localStorage.getItem('oc-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme:dark)').matches)document.documentElement.dataset.theme='dark'}catch(e){}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Converter Lab","url":"https://saksham744-y.github.io/","logo":"https://saksham744-y.github.io/images/logo.svg"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Converter Lab","url":"https://saksham744-y.github.io/"}</script>
@@ -59,7 +60,40 @@
 <h3>How do you decide which tools to list?</h3><p>A tool is published only when it opens, converts a valid file, rejects an invalid one gracefully and produces output that opens in standard software. The process is described in <a href="how-we-test.html">How we test</a>.</p></section>
 </div>
 </main>
-<footer class="foot"><div class="foot-in"><div class="fgrid"><div><h2 class="fh">Convert</h2><ul><li><a href="tools/video-converter.html">Video Converter</a></li><li><a href="tools/audio-converter.html">Audio Converter</a></li><li><a href="tools/image-converter.html">Image Converter</a></li><li><a href="tools/gif-maker.html">GIF Maker</a></li><li><a href="tools/document-converter.html">Document Converter</a></li><li><a href="tools/archive-converter.html">Archive Converter</a></li><li><a href="tools/unit-converter.html">Unit Converter</a></li><li><a href="convert.html"><strong>All convert tools</strong></a></li></ul></div><div><h2 class="fh">Compress</h2><ul><li><a href="tools/video-compressor.html">Video Compressor</a></li><li><a href="tools/audio-compressor.html">Audio Compressor</a></li><li><a href="tools/image-compressor.html">Image Compressor</a></li><li><a href="tools/pdf-compressor.html">PDF Compressor</a></li><li><a href="tools/gif-compressor.html">GIF Compressor</a></li><li><a href="tools/zip-compressor.html">ZIP Compressor</a></li><li><a href="compress.html"><strong>All compress tools</strong></a></li></ul></div><div><h2 class="fh">Tools</h2><ul><li><a href="tools/image-to-video.html">Image to Video</a></li><li><a href="tools/gif-maker.html">GIF Maker</a></li><li><a href="tools/color-flipper.html">Color Flipper</a></li><li><a href="tools/pdf-edit.html">Edit PDF</a></li><li><a href="tools.html"><strong>All tools tools</strong></a></li></ul></div><div><h2 class="fh">Company</h2><ul><li><a href="about.html">About Us</a></li><li><a href="blog/index.html">Blog</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="terms.html">Terms</a></li><li><a href="security.html">Security and Compliance</a></li><li><a href="contact.html">Contact</a></li><li><a href="how-we-test.html">How we test</a></li><li><a href="licenses.html">Open source licences</a></li><li><a href="sitemap.html">Site map</a></li></ul></div></div><p class="foot-note"><strong>Converter Lab</strong> converts files inside your browser. Files are not uploaded by the app; the code libraries they need are bundled with the site itself. <a href="privacy.html">Read how this works</a>. &copy; 2026 Converter Lab.</p></div></footer>
+<a id="watchDemo" class="demo-tab" href="demo/" aria-haspopup="dialog" aria-controls="conversionDemo"><img src="images/demo-cursor.svg" alt=""><span>Demo guide</span></a>
+<dialog id="conversionDemo" class="demo-dialog" aria-labelledby="conversionDemoTitle">
+<div class="demo-dialog-panel">
+<div class="demo-dialog-heading">
+<div><p class="demo-kicker">Guided walkthrough</p><h2 id="conversionDemoTitle">Use the Image Converter</h2></div>
+<button id="closeDemo" class="demo-close" type="button" aria-label="Close demo guide">&times;</button>
+</div>
+<p class="demo-dialog-copy">This guide mirrors the converter controls. Follow the animated cursor to add an image, choose an output format and download your result.</p>
+<div class="demo-guide-ui" aria-hidden="true">
+<div class="demo-app-title"><img src="images/logo.svg" alt=""><strong>Image Converter</strong><span>Runs in your browser</span></div>
+<div class="demo-guide-layout">
+<div class="demo-guide-main">
+<div class="drop demo-guide-drop"><span class="demo-guide-plus">+</span><b>Drop files here or click to browse</b><small>Accepted: JPG, PNG, WEBP, SVG</small></div>
+<div class="card item demo-guide-file"><span class="thumb"><img src="demo/sample-landscape.svg" alt=""></span><div><div class="nm">landscape.svg</div><div class="meta">SVG · Sample image</div></div><span class="st done">Ready</span></div>
+</div>
+<aside class="card side demo-guide-settings">
+<label class="fld"><span class="lbl">Convert to</span><select disabled><option>WEBP</option></select></label>
+<label class="fld"><span class="lbl">Quality <span>82%</span></span><input type="range" min="30" max="100" value="82" disabled></label>
+</aside>
+</div>
+<div class="actions topbar demo-guide-actions"><span class="btn pri demo-guide-convert">Convert</span><span class="btn demo-guide-download">Download all</span><span class="btn">Clear</span></div>
+<div class="demo-guide-progress"><span></span></div>
+<div class="card item demo-guide-result"><span class="thumb">WEBP</span><div><div class="nm">landscape.webp</div><div class="meta">Converted successfully · 24 KB</div></div><span class="st done">Ready</span></div>
+<img class="demo-cursor" src="images/demo-cursor.svg" alt="">
+</div>
+<ol class="demo-guide-steps" aria-label="Conversion steps">
+<li><span>1</span><div><strong>Add an image</strong><small>Drop a file or choose it from your device.</small></div></li>
+<li><span>2</span><div><strong>Choose an output</strong><small>Select WebP and adjust quality if needed.</small></div></li>
+<li><span>3</span><div><strong>Convert and download</strong><small>Check the result, then save it to your device.</small></div></li>
+</ol>
+<div class="demo-dialog-footer"><span>Your files stay on your device.</span><a class="btn demo-try" href="demo/">Try the live conversion</a></div>
+</div>
+</dialog>
+<footer class="foot"><div class="foot-in"><div class="fgrid"><div><h2 class="fh">Convert</h2><ul><li><a href="tools/video-converter.html">Video Converter</a></li><li><a href="tools/audio-converter.html">Audio Converter</a></li><li><a href="tools/image-converter.html">Image Converter</a></li><li><a href="tools/gif-maker.html">GIF Maker</a></li><li><a href="tools/document-converter.html">Document Converter</a></li><li><a href="tools/archive-converter.html">Archive Converter</a></li><li><a href="tools/unit-converter.html">Unit Converter</a></li><li><a href="convert.html"><strong>All convert tools</strong></a></li></ul></div><div><h2 class="fh">Compress</h2><ul><li><a href="tools/video-compressor.html">Video Compressor</a></li><li><a href="tools/audio-compressor.html">Audio Compressor</a></li><li><a href="tools/image-compressor.html">Image Compressor</a></li><li><a href="tools/pdf-compressor.html">PDF Compressor</a></li><li><a href="tools/gif-compressor.html">GIF Compressor</a></li><li><a href="tools/zip-compressor.html">ZIP Compressor</a></li><li><a href="compress.html"><strong>All compress tools</strong></a></li></ul></div><div><h2 class="fh">Tools</h2><ul><li><a href="tools/image-to-video.html">Image to Video</a></li><li><a href="tools/gif-maker.html">GIF Maker</a></li><li><a href="tools/color-flipper.html">Color Flipper</a></li><li><a href="tools/pdf-edit.html">Edit PDF</a></li><li><a href="tools.html"><strong>All tools tools</strong></a></li></ul></div><div><h2 class="fh">Company</h2><ul><li><a href="about.html">About Us</a></li><li><a href="blog/index.html">Blog</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="terms.html">Terms</a></li><li><a href="security.html">Security and Compliance</a></li><li><a href="contact.html">Contact</a></li><li><a href="how-we-test.html">How we test</a></li><li><a href="licenses.html">Open source licences</a></li><li><a href="demo/">Demo</a></li><li><a href="sitemap.html">Site map</a></li></ul></div></div><p class="foot-note"><strong>Converter Lab</strong> converts files inside your browser. Files are not uploaded by the app; the code libraries they need are bundled with the site itself. <a href="privacy.html">Read how this works</a>. &copy; 2026 Converter Lab.</p></div></footer>
 <div id="toasts" class="toasts" aria-live="polite"></div>
 <script src="js/utils.js"></script>
 <script src="js/icons.js"></script>
@@ -79,5 +113,6 @@
 <script src="js/av-tools.js"></script>
 <script src="js/image-video.js"></script>
 <script src="js/main.js"></script>
+<script src="js/demo-popup.js"></script>
 </body>
 </html>
