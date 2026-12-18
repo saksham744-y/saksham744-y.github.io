@@ -124,7 +124,14 @@ const MENU = [
     { name: 'GIF', main: 'gif-maker', items: ['image-to-gif', 'apng-to-gif', 'gif-to-mp4', 'gif-to-apng'] },
     { name: 'Document & Ebook', main: 'document-converter', items: ['pdf-to-word', 'pdf-to-jpg', 'pdf-to-epub', 'epub-to-pdf', 'docx-to-pdf', 'heic-to-pdf', 'pdf-converter', 'ebook-converter'] },
     { name: 'Archive & Time', main: 'archive-converter', items: ['zip-converter', 'time-converter', 'pst-to-est', 'cst-to-est'] },
-    { name: 'Unit Converter', main: 'unit-converter', items: ['lbs-to-kg', 'kg-to-lbs', 'feet-to-meters'] }
+    { name: 'Unit Converter', main: 'unit-converter', items: ['lbs-to-kg', 'kg-to-lbs', 'feet-to-meters'], shortcuts: [
+      { name: 'Celsius to Fahrenheit', category: 'Temperature', from: '°C', to: '°F' },
+      { name: 'Fahrenheit to Celsius', category: 'Temperature', from: '°F', to: '°C' },
+      { name: 'Kilometres to Miles', category: 'Length', from: 'km', to: 'mi' },
+      { name: 'Inches to Centimetres', category: 'Length', from: 'in', to: 'cm' },
+      { name: 'Metres to Feet', category: 'Length', from: 'm', to: 'ft' },
+      { name: 'Litres to US Gallons', category: 'Volume', from: 'L', to: 'gal (US)' }
+    ] }
   ] },
   { id: 'compress', name: 'Compress', blurb: 'Make files smaller without leaving your browser.', groups: [
     { name: 'Video', items: ['video-compressor', 'mp4-compressor', 'mov-compressor'] },

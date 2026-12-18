@@ -11,6 +11,14 @@ const toolsOf = c => TOOLS.filter(t => t.cat === c);
 const mediaAliasHref = a => toolHref(a.toolId) + '?from=' + encodeURIComponent(a.from) + '&to=' + encodeURIComponent(a.to);
 function setupHeader() {
   const top = $('#top'), btns = [...top.querySelectorAll('.nav-btn')]; let open = null;
+  const unitGroup = MENU.find(menu => menu.id === 'convert').groups.find(group => group.main === 'unit-converter');
+  const unitHeading = [...top.querySelectorAll('.mhead')].find(link => link.getAttribute('href').endsWith('unit-converter.html'));
+  if (unitHeading && unitGroup.shortcuts) {
+    for (const shortcut of unitGroup.shortcuts) {
+      const params = new URLSearchParams({ category: shortcut.category, from: shortcut.from, to: shortcut.to });
+      unitHeading.parentElement.append(h('a', { class: 'tl', href: toolHref('unit-converter') + '?' + params }, shortcut.name));
+    }
+  }
   const close = () => { open = null; btns.forEach(b => { b.classList.remove('on'); b.setAttribute('aria-expanded', 'false'); }); top.querySelectorAll('.mega').forEach(m => { m.hidden = true; }); };
   const show = id => { close(); const b = btns.find(x => x.dataset.menu === id), m = $('#mega-' + id); if (!b || !m) return; open = id; b.classList.add('on'); b.setAttribute('aria-expanded', 'true'); m.hidden = false; };
   btns.forEach(b => { b.addEventListener('click', () => open === b.dataset.menu ? close() : show(b.dataset.menu)); b.addEventListener('mouseenter', () => { if (matchMedia('(hover:hover)').matches) show(b.dataset.menu); }); });
@@ -40,7 +48,7 @@ function setupHeader() {
     const links = [...aliases.map(a => ({ name: a.name, href: mediaAliasHref(a) })), ...tools.map(t => ({ name: t.name, href: toolHref(t.id) }))];
     const seen = new Set();
     const results = links.filter(x => { const key = x.name.toLowerCase(); if (seen.has(key)) return false; seen.add(key); return true; }).slice(0, 8);
-    const POP = ['image-converter', 'image-compressor', 'pdf-merge', 'video-converter'].map(id => TOOLS.find(t => t.id === id)).filter(Boolean);
+    const POP = ['unit-converter', 'image-converter', 'image-compressor', 'pdf-merge', 'video-converter'].map(id => TOOLS.find(t => t.id === id)).filter(Boolean);
     sug.replaceChildren(...(results.length ? results.map(x => h('a', { href: x.href }, x.name)) : [h('div', { class: 'note', style: 'padding:8px' }, 'Nothing found for \u201c' + q.value.trim() + '\u201d. Popular tools:'), ...POP.map(t => h('a', { href: toolHref(t.id) }, t.name))])); sug.hidden = false;
   });
   q.addEventListener('keydown', e => { if (e.key === 'Enter') { const a = sug.querySelector('a'); if (a) location.href = a.getAttribute('href'); } });
@@ -55,7 +63,7 @@ function router() {
   const id = PAGE_TOOL || (location.hash.match(/^#\/?([\w-]+)/) || [])[1], hs = $('#homeStatic');
   let t = TOOLS.find(x => x.id === id);
   const params = new URLSearchParams(location.search);
-  if (t && (params.has('from') || params.has('to'))) {
+  if (t && t.ins && t.outs && (params.has('from') || params.has('to'))) {
     const requestedFrom = (params.get('from') || '').toLowerCase(), requestedTo = (params.get('to') || '').toLowerCase();
     const from = nx(requestedFrom), to = nx(requestedTo);
     const inputFormats = t.ins.filter(x => nx(x) === from), outputFormat = t.outs.find(x => nx(x) === to);

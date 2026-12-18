@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>6,765 Tool Ideas | Converter Lab</title>
-<meta name="description" content="Browse and search the complete 6,765-entry tool list shared with Converter Lab.">
+<title>7,000 Tool Ideas | Converter Lab</title>
+<meta name="description" content="Browse and search the complete 7,000-entry tool list shared with Converter Lab.">
 <link rel="canonical" href="https://saksham07-y.github.io/tools-list.html">
 <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
 <link rel="stylesheet" href="css/style.css">
@@ -13,11 +13,20 @@
 <script>try{var t=localStorage.getItem('oc-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme:dark)').matches)document.documentElement.dataset.theme='dark'}catch(e){}</script>
 <style>
 .catalog-controls{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,.45fr);gap:16px;align-items:end}
+#catalogSearch{display:block;width:100%;min-height:48px;padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit;transition:border-color .15s,box-shadow .15s}
+#catalogSearch::placeholder{color:var(--mute)}
+#catalogSearch:focus{border-color:var(--accent);outline:0;box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 22%,transparent)}
 .catalog-list{list-style:none;padding:0;margin:18px 0}
-.catalog-list li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 12px;border-bottom:1px solid rgba(128,128,128,.24)}
-.catalog-kind{flex:none;font-size:.75rem;border:1px solid currentColor;border-radius:999px;padding:3px 8px;opacity:.8}
+.catalog-list li{padding:10px 12px;border-bottom:1px solid rgba(128,128,128,.24)}
+.catalog-list a{color:inherit;text-decoration:none}
+.catalog-list a:hover{color:var(--accent);text-decoration:underline}
+.unit-highlight{margin:18px 0}
+.unit-highlight h2{margin:0}
+.unit-shortcuts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.unit-shortcuts a{padding:6px 10px;border:1px solid var(--line);border-radius:999px;color:inherit;text-decoration:none}
+.unit-shortcuts a:hover{border-color:var(--accent);color:var(--accent)}
 #catalogMore[hidden],#catalogError[hidden]{display:none}
-@media(max-width:600px){.catalog-controls{grid-template-columns:1fr}.catalog-list li{align-items:flex-start}.catalog-kind{font-size:.68rem}}
+@media(max-width:600px){.catalog-controls{grid-template-columns:1fr}}
 </style>
 </head>
 <body data-root="">
@@ -25,13 +34,14 @@
 <header class="top"><div class="bar"><a class="logo" href="index.html"><img class="logo-mark" src="images/logo.svg" alt="" width="26" height="26"><span><b>Converter</b> Lab</span></a><div class="grow"></div><a class="nav-link" href="index.html">Home</a></div></header>
 <main class="page" id="main">
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li><span aria-current="page">Requested tools list</span></li></ol></nav>
-<h1 class="tt">6,000+ tools made for you</h1>
-<p class="lead">Search all 6,765 entries from the tool list you shared.</p>
+<h1 class="tt">7,000 tools made for you</h1>
+<p class="lead">Search all 7,000 entries from the tool list you shared.</p>
 <div class="card pad"><p>This is the complete requested catalog. Some entries are available through existing converters; others have not been built yet. Search the main page to find conversions that are currently supported.</p></div>
+<div class="card pad unit-highlight"><h2>Unit Converter</h2><p class="muted">Convert common lengths, weights, temperatures and volumes.</p><div class="unit-shortcuts"><a href="tools/unit-converter.html?category=Length&amp;from=km&amp;to=mi">Kilometres to miles</a><a href="tools/unit-converter.html?category=Length&amp;from=in&amp;to=cm">Inches to centimetres</a><a href="tools/unit-converter.html?category=Length&amp;from=m&amp;to=ft">Metres to feet</a><a href="tools/unit-converter.html?category=Mass&amp;from=kg&amp;to=lb">Kilograms to pounds</a><a href="tools/unit-converter.html?category=Temperature&amp;from=%C2%B0C&amp;to=%C2%B0F">Celsius to Fahrenheit</a><a href="tools/unit-converter.html?category=Volume&amp;from=L&amp;to=gal%20(US)">Litres to US gallons</a></div></div>
 <section class="band">
 <div class="card pad catalog-controls">
 <label class="fld" for="catalogSearch"><span class="lbl">Search the list</span><input id="catalogSearch" type="search" placeholder="Try “MP4 to AVI” or “unit converter”" autocomplete="off"></label>
-<label class="fld" for="catalogType"><span class="lbl">Show</span><select id="catalogType"><option value="all">All entries (6,765)</option><option value="conversion">Conversion pairs (6,499)</option><option value="converter">Converter names (215)</option><option value="other">Other entries (51)</option></select></label>
+<label class="fld" for="catalogType"><span class="lbl">Show</span><select id="catalogType"><option value="all">All entries (7,000)</option><option value="conversion">Conversion pairs (6,734)</option><option value="converter">Converter names (215)</option><option value="other">Other entries (51)</option></select></label>
 <p id="catalogCount" class="muted" aria-live="polite" style="grid-column:1/-1;margin:0">Loading the full list...</p>
 </div>
 <ul id="toolCatalog" class="catalog-list" aria-label="Tool list"></ul>
@@ -40,6 +50,9 @@
 </section>
 </main>
 <footer class="foot"><div class="foot-in"><p class="foot-note"><strong>Converter Lab</strong> processes supported files in your browser. <a href="privacy.html">Read how this works</a>. <a href="sitemap.html">Site map</a>.</p></div></footer>
+<script src="js/utils.js" defer></script>
+<script src="js/data.js" defer></script>
+<script src="js/unit-time.js" defer></script>
 <script src="js/tool-list.js" defer></script>
 <script src="js/cookie-consent.js" defer></script>
 </body>

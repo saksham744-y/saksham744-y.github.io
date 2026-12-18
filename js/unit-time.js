@@ -21,7 +21,16 @@ const UNITS = {
 };
 const fmtNum = x => { if (!isFinite(x)) return '-'; if (x === 0) return '0'; const a = Math.abs(x); if (a >= 1e15 || a < 1e-6) return x.toExponential(6).replace(/\.?0+e/, 'e'); return x.toLocaleString(undefined, { maximumSignificantDigits: 12 }); };
 function renderUnit(tool) {
-  state.tool = null; let cat = 'Length', from = 0, to = 1; const pr = tool.preset; if (pr && UNITS[pr.cat]) { cat = pr.cat; from = Math.max(0, UNITS[cat].findIndex(u => u.s === pr.from)); to = Math.max(0, UNITS[cat].findIndex(u => u.s === pr.to)); } const body = h('div'), chips = h('div', { class: 'chips' });
+  state.tool = null; let cat = 'Length', from = 0, to = 1;
+  const params = new URLSearchParams(location.search);
+  const pr = tool.preset || (params.has('category') ? { cat: params.get('category'), from: params.get('from'), to: params.get('to') } : null);
+  if (pr && UNITS[pr.cat]) {
+    cat = pr.cat;
+    const fromIndex = UNITS[cat].findIndex(u => u.s === pr.from), toIndex = UNITS[cat].findIndex(u => u.s === pr.to);
+    if (fromIndex >= 0) from = fromIndex;
+    if (toIndex >= 0) to = toIndex;
+  }
+  const body = h('div'), chips = h('div', { class: 'chips' });
   const conv = (v, a, b) => b.from ? b.from(a.to ? a.to(v) : v * a.f) : (a.to ? a.to(v) : v * a.f) / b.f;
   const draw = () => {
     const us = UNITS[cat]; if (from >= us.length) from = 0; if (to >= us.length) to = Math.min(1, us.length - 1);
