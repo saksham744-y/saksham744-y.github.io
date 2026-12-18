@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Video Bitrate Calculator | Converter Lab</title>
+<meta name="description" content="Estimate a starting video bitrate from clip duration, target size and audio bitrate.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Converter Lab"><meta property="og:title" content="Video Bitrate Calculator | Converter Lab"><meta property="og:description" content="Estimate a starting video bitrate from clip duration, target size and audio bitrate."><meta property="og:url" content="https://saksham744-y.github.io/tools/bitrate-calculator.html"><meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://saksham744-y.github.io/tools/bitrate-calculator.html">
+<link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/tools.css">
+<link rel="stylesheet" href="../css/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Video Bitrate Calculator","url":"https://saksham744-y.github.io/tools/bitrate-calculator.html","description":"Estimate a starting video bitrate from clip duration, target size and audio bitrate.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any modern web browser","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+</head>
+<body data-tool="bitrate-calculator" data-root="../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top" id="top"><div class="bar"><a class="logo" href="../index.html"><img class="logo-mark" src="../images/logo.svg" alt="" width="26" height="26"><span><b>Converter</b> Lab</span></a><button class="icon-btn navtoggle" id="navToggle" type="button" aria-label="Menu" aria-expanded="false">&#9776;</button><nav class="cats navwrap" aria-label="Main"><a class="nav-link" href="../convert.html">Convert</a><a class="nav-link" href="../compress.html">Compress</a><a class="nav-link" href="../tools.html">Tools</a><a class="nav-link" href="../blog/index.html">Blog</a></nav><div class="grow"></div><div class="search"><input id="q" type="search" placeholder="Search tools" autocomplete="off" aria-label="Search tools"><div id="sug" class="sug" hidden></div></div><button class="icon-btn theme-btn" id="theme" type="button" aria-label="Toggle light or dark theme">Theme</button></div></header>
+<main class="page" id="main">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../tools.html">Tools</a></li><li><span>Utility</span></li><li><span aria-current="page">Video Bitrate Calculator</span></li></ol></nav>
+<h1 class="tt">Video Bitrate Calculator</h1>
+<p class="lead">Estimate a video bitrate from its duration, target file size and audio bitrate.</p>
+<div id="app" class="app-slot"></div>
+<article class="seo">
+<section><h2>Estimate a target bitrate</h2><p>The calculator divides a decimal target file size by the clip duration, reserves a small margin for container overhead, and subtracts the audio bitrate. The result is a starting point for planning an encode, not a promise of the exact final size.</p><p>Use the <a href="video-compressor.html">Video Compressor</a> to reduce a clip, then check the exported size and quality.</p></section>
+<section><h2>Why actual sizes vary</h2><ul><li>Video codecs allocate bits differently depending on motion, detail, encoder settings and rate-control mode.</li><li>Container metadata and audio encoding add overhead; the estimate reserves 5% but real overhead varies.</li><li>Compare the output on the intended screen and keep the original until the result is checked.</li></ul></section>
+</article>
+</main>
+<footer class="foot"><div class="foot-in"><p class="foot-note">Converter Lab tools run in your browser. <a href="../privacy.html">Read about privacy</a> or explore the <a href="../blog/index.html">guides</a>.</p></div></footer>
+<div id="toasts" class="toasts" aria-live="polite"></div>
+<script src="../js/utils.js"></script><script src="../js/icons.js"></script><script src="../js/data.js"></script><script src="../js/libs.js"></script><script src="../js/image-engine.js"></script><script src="../js/media-engine.js"></script><script src="../js/document-engine.js"></script><script src="../js/zip-tool.js"></script><script src="../js/ui.js"></script><script src="../js/unit-time.js"></script><script src="../js/editors.js"></script><script src="../js/paint.js"></script><script src="../js/pdf-tools.js"></script><script src="../js/pdf-editor.js"></script><script src="../js/image-tools.js"></script><script src="../js/av-tools.js"></script><script src="../js/image-video.js"></script><script src="../js/calculators.js"></script><script src="../js/main.js"></script>
+</body>
+</html>

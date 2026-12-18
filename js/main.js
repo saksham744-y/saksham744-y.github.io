@@ -15,6 +15,13 @@ setupHeader(); initHome(); window.addEventListener('hashchange', router); router
   document.head.append(script);
 })();
 
+if (new URLSearchParams(location.search).has('catalogName')) {
+  const script = document.createElement('script');
+  script.src = ROOT + 'js/catalog-guide.js';
+  script.onerror = () => console.error('Could not load the catalog-specific guide.');
+  document.head.append(script);
+}
+
 /* offline support: cache pages and libraries after first use (http/https only) */
 if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) window.addEventListener('load', () => { navigator.serviceWorker.register(ROOT + 'sw.js').catch(() => {}); });
 

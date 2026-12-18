@@ -59,12 +59,16 @@ const TOOLS = [
   T('png-to-ico', 'image', 'PNG to ICO', 'Make Windows/web favicons (.ico) from PNG, JPG, WEBP and other images.', { ins: ['png', 'jpg', 'jpeg', 'jfif', 'webp', 'gif', 'bmp', 'avif', 'svg', 'heic', 'heif'], outs: ['ico'], def: 'ico' }),
   T('ico-to-png', 'image', 'ICO to PNG', 'Extract PNG, JPG or WEBP images from ICO icon files (largest size or every size).', { ins: ['ico'], outs: ['png', 'jpg', 'webp', 'bmp'], def: 'png' }),
   T('zip-converter', 'other', 'ZIP Converter', 'Pick a folder or many files (PDF, images, text...) and compress them into one ZIP.', { view: 'zip' }),
-  T('color-flipper', 'util', 'Color Flipper', 'Invert, swap channels, shift hue, replace colors, flip and rotate images.', { view: 'flip' }),
+  T('color-flipper', 'util', 'Color Flipper', 'Invert, swap channels, shift hue, replace colors, flip and rotate images.', { view: 'flip', keywords: ['color effects', 'color filter', 'grayscale', 'greyscale', 'black and white image'] }),
   T('image-cropper', 'util', 'Crop Image', 'Crop with a drag box, aspect ratios, circle crop and exact pixel values.', { view: 'crop' }),
   T('image-resizer', 'util', 'Resize Image', 'Resize by pixels, percent or longest side with high quality scaling.', { view: 'resize' }),
   T('round-corners', 'util', 'Round Corners', 'Round the corners of an image, or make it a circle. Optional border and per-corner radius.', { view: 'round' }),
-  T('bg-remover', 'util', 'Transparent Background', 'Remove a background color and save a transparent PNG, WEBP, GIF or ICO.', { view: 'bgrm' }),
+  T('bg-remover', 'util', 'Background Remover', 'Remove a background color and save a transparent PNG, WEBP, GIF or ICO.', { view: 'bgrm', keywords: ['background removal', 'transparent background'] }),
   T('paint-studio', 'util', 'Paint Studio', 'Draw on a transparent canvas: freehand, shapes, fill, text, selections, import images and export to PNG, JPG, ICO and more.', { view: 'paint' }),
+  T('image-aspect-ratio', 'util', 'Image Aspect Ratio Calculator', 'Find an image aspect ratio and calculate matching dimensions without stretching.', { view: 'aspect', keywords: ['aspect ratio calculator', 'image dimensions'] }),
+  T('color-contrast-checker', 'util', 'Color Contrast Checker', 'Check foreground and background colors against WCAG AA and AAA text contrast ratios.', { view: 'contrast', keywords: ['WCAG contrast checker', 'accessibility contrast'] }),
+  T('bitrate-calculator', 'util', 'Video Bitrate Calculator', 'Estimate a video bitrate from its duration, target file size and audio bitrate.', { view: 'bitrate', keywords: ['video bitrate calculator', 'video file size calculator'] }),
+  T('grayscale-converter', 'util', 'Grayscale Converter', 'Convert a color image to grayscale and download it in a common image format.', { view: 'grayscale', keywords: ['greyscale converter', 'black and white converter', 'desaturate image'] }),
   T('image-to-pdf', 'docs', 'Image to PDF', 'Turn JPG, PNG, WEBP, HEIC, GIF, SVG and other images into one PDF, with page size, margin and orientation options.', { ins: ['jpg', 'jpeg', 'jfif', 'png', 'webp', 'gif', 'bmp', 'avif', 'heic', 'heif', 'svg', 'ico'], outs: ['pdf'], def: 'pdf' }),
   T('gif-maker', 'gif', 'GIF Maker', 'Make an animated GIF from a video or from a set of images, with frame rate, size and loop control.', { ins: [...rawVid, 'jpg', 'jpeg', 'png', 'webp', 'bmp', 'heic', 'svg'], outs: ['gif'], def: 'gif' }),
   T('lbs-to-kg', 'other', 'Lbs to Kg', 'Convert pounds to kilograms instantly, with a full table of other mass units.', { view: 'unit', preset: { cat: 'Mass', from: 'lb', to: 'kg' } }),
@@ -94,7 +98,7 @@ const TOOLS = [
   T('image-enlarger', 'image', 'Image Enlarger', 'Upscale an image 2x, 3x or 4x with high-quality smoothing and optional sharpening.', { view: 'enlarge' }),
   T('image-to-video', 'media', 'Image to Video', 'Turn any number of pictures into an MP4 or WebM video with your choice of frame rate, timing, size and cross-fades.', { view: 'img2vid' }),
   T('collage-maker', 'image', 'Collage Maker', 'Arrange several photos into a grid collage with spacing, rounded corners and a background colour.', { view: 'collage' }),
-  T('color-picker', 'image', 'Color Picker', 'Click any pixel of an image to get HEX, RGB and HSL values, and extract a colour palette.', { view: 'colorpicker' }),
+  T('color-picker', 'util', 'Color Picker', 'Click any pixel of an image to get HEX, RGB and HSL values, and extract a colour palette.', { view: 'colorpicker', keywords: ['pick color from image', 'image color sampler', 'color palette extractor'] }),
   T('pdf-merge', 'docs', 'PDF Merge', 'Combine several PDF files into one, in the order you choose.', { view: 'pdfmerge' }),
   T('pdf-split', 'docs', 'PDF Split', 'Split a PDF by page ranges, every N pages, or into single pages.', { view: 'pdfsplit' }),
   T('pdf-rotate', 'docs', 'Rotate PDF', 'Rotate all or selected pages of a PDF by 90, 180 or 270 degrees.', { view: 'pdfrotate' }),
@@ -143,8 +147,8 @@ const MENU = [
   ] },
   { id: 'tools', name: 'Tools', blurb: 'Edit, organise and create.', groups: [
     { name: 'Video Tools', items: ['image-to-video', 'crop-video', 'trim-video'] },
-    { name: 'Image Tools', items: ['gif-maker', 'image-resizer', 'image-cropper', 'color-picker', 'rotate-image', 'flip-image', 'image-enlarger', 'collage-maker'] },
-    { name: 'Utility', items: ['color-flipper', 'round-corners', 'bg-remover', 'paint-studio'] },
+    { name: 'Image Tools', items: ['gif-maker', 'image-resizer', 'image-cropper', 'rotate-image', 'flip-image', 'image-enlarger', 'collage-maker'] },
+    { name: 'Utility', items: ['color-flipper', 'color-picker', 'round-corners', 'bg-remover', 'grayscale-converter', 'paint-studio', 'image-aspect-ratio', 'color-contrast-checker', 'bitrate-calculator'] },
     { name: 'PDF Tools', items: ['pdf-edit', 'pdf-annotate', 'pdf-sign', 'pdf-fillable', 'pdf-reader', 'pdf-merge', 'pdf-split', 'pdf-organize', 'pdf-page-remover', 'pdf-extract-pages', 'pdf-rotate', 'pdf-crop', 'pdf-resize', 'pdf-flatten', 'pdf-protect', 'pdf-unlock', 'pdf-extract-images'] }
   ] }
 ];

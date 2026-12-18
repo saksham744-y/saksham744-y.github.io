@@ -19,6 +19,23 @@ function setupHeader() {
       unitHeading.parentElement.append(h('a', { class: 'tl', href: toolHref('unit-converter') + '?' + params }, shortcut.name));
     }
   }
+  const utility = MENU.find(menu => menu.id === 'tools').groups.find(group => group.name === 'Utility');
+  const utilityMenu = [...top.querySelectorAll('#mega-tools .mcol')].find(col => col.querySelector('.mhead') && col.querySelector('.mhead').textContent.trim() === 'Utility');
+  const utilityHub = [...document.querySelectorAll('.hubgrp')].find(group => group.querySelector('h2') && group.querySelector('h2').textContent.trim() === 'Utility');
+  const addUtilityLink = (list, id, withDescription) => {
+    const tool = TOOLS.find(item => item.id === id);
+    if (!tool) return;
+    const href = toolHref(id), pathname = new URL(href, location.href).pathname;
+    const existing = [...list.querySelectorAll('a')].find(link => new URL(link.href, location.href).pathname === pathname);
+    if (existing) { existing.textContent = tool.name; return; }
+    const link = h('a', { class: withDescription ? '' : 'tl', href }, tool.name);
+    list.append(withDescription ? h('li', null, link, ' ', h('span', null, tool.desc)) : link);
+  };
+  if (utilityMenu) utility.items.forEach(id => addUtilityLink(utilityMenu, id, false));
+  if (utilityHub) {
+    const list = utilityHub.querySelector('ul');
+    utility.items.forEach(id => addUtilityLink(list, id, true));
+  }
   const close = () => { open = null; btns.forEach(b => { b.classList.remove('on'); b.setAttribute('aria-expanded', 'false'); }); top.querySelectorAll('.mega').forEach(m => { m.hidden = true; }); };
   const show = id => { close(); const b = btns.find(x => x.dataset.menu === id), m = $('#mega-' + id); if (!b || !m) return; open = id; b.classList.add('on'); b.setAttribute('aria-expanded', 'true'); m.hidden = false; };
   btns.forEach(b => { b.addEventListener('click', () => open === b.dataset.menu ? close() : show(b.dataset.menu)); b.addEventListener('mouseenter', () => { if (matchMedia('(hover:hover)').matches) show(b.dataset.menu); }); });
@@ -39,7 +56,7 @@ function setupHeader() {
     const s = q.value.trim().toLowerCase(); if (!s) { sug.hidden = true; return; }
     const SYN = { reduce: 'compress', shrink: 'compress', smaller: 'compress', photo: 'image', picture: 'image', pic: 'image', movie: 'video', film: 'video', song: 'audio', music: 'audio', combine: 'merge', join: 'merge', whatsapp: 'compress', jpeg: 'jpg' };
     const words = s.split(/\s+/).filter(Boolean).map(w => SYN[w] || w);
-    const hay = t => (t.name + ' ' + t.desc + ' ' + (t.ins || []).join(' ') + ' ' + (t.outs || []).join(' ')).toLowerCase();
+    const hay = t => (t.name + ' ' + t.desc + ' ' + (t.keywords || []).join(' ') + ' ' + (t.ins || []).join(' ') + ' ' + (t.outs || []).join(' ')).toLowerCase();
     const aliasHay = a => (a.name + ' ' + a.from + ' ' + a.to).toLowerCase();
     let aliases = MEDIA_SEARCH_ALIASES.filter(a => aliasHay(a).includes(s));
     if (!aliases.length) aliases = MEDIA_SEARCH_ALIASES.filter(a => { const x = aliasHay(a); return words.every(w => x.includes(w)); });
