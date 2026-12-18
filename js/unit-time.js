@@ -54,9 +54,32 @@ const tzOff = (ts, tz) => { const p = zparts(ts, tz); return Date.UTC(p.year, p.
 const zonedToUtc = (y, mo, d, hh, mi, s, tz) => { const g = Date.UTC(y, mo - 1, d, hh, mi, s), off = tzOff(g, tz); let ts = g - off; const off2 = tzOff(ts, tz); if (off2 !== off) ts = g - off2; return ts; };
 const offStr = ms => { const m = Math.round(ms / 60000), a = Math.abs(m); return 'GMT' + (m < 0 ? '-' : '+') + String(Math.floor(a / 60)).padStart(2, '0') + ':' + String(a % 60).padStart(2, '0'); };
 const wallStr = (ts, tz) => { const p = zparts(ts, tz), z = n => String(n).padStart(2, '0'); return `${p.year}-${z(p.month)}-${z(p.day)}T${z(p.hour % 24)}:${z(p.minute)}:${z(p.second)}`; };
+const TIME_ZONE_ALIASES = {
+  acdt: 'Australia/Adelaide', acst: 'Australia/Adelaide', adt: 'America/Halifax',
+  aedt: 'Australia/Sydney', aest: 'Australia/Sydney', akdt: 'America/Anchorage',
+  akst: 'America/Anchorage', ast: 'America/Halifax', awst: 'Australia/Perth',
+  bst: 'Europe/London', cat: 'Africa/Maputo', cdt: 'America/Chicago',
+  cest: 'Europe/Paris', cet: 'Europe/Paris', 'china standard time': 'Asia/Shanghai',
+  chst: 'Pacific/Guam', cst: 'America/Chicago', 'cuba daylight time': 'America/Havana',
+  'cuba standard time': 'America/Havana', eat: 'Africa/Nairobi', edt: 'America/New_York',
+  eest: 'Europe/Helsinki', eet: 'Europe/Helsinki', est: 'America/New_York',
+  gmt: 'Etc/GMT', hdt: 'America/Adak', hkt: 'Asia/Hong_Kong', hst: 'Pacific/Honolulu',
+  idt: 'Asia/Jerusalem', 'irish standard time': 'Europe/Dublin',
+  'israel standard time': 'Asia/Jerusalem', ist: 'Asia/Kolkata', jst: 'Asia/Tokyo',
+  kst: 'Asia/Seoul', mdt: 'America/Denver', mest: 'Europe/Paris', met: 'Europe/Paris',
+  msk: 'Europe/Moscow', mst: 'America/Denver', ndt: 'America/St_Johns',
+  nst: 'America/St_Johns', nzdt: 'Pacific/Auckland', nzst: 'Pacific/Auckland',
+  pdt: 'America/Los_Angeles', 'philippine standard time': 'Asia/Manila',
+  pkt: 'Asia/Karachi', pst: 'America/Los_Angeles', sast: 'Africa/Johannesburg',
+  sst: 'Pacific/Guadalcanal', utc: 'UTC', wat: 'Africa/Lagos', west: 'Europe/Lisbon',
+  wet: 'Europe/Lisbon', wib: 'Asia/Jakarta', wit: 'Asia/Jayapura', wita: 'Asia/Makassar'
+};
 function renderTime(tool) {
   state.tool = null; const zones = (Intl.supportedValuesOf ? Intl.supportedValuesOf('timeZone') : []).slice(); if (!zones.includes('UTC')) zones.unshift('UTC');
-  const local = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'; let tab = 'zones', targets = ['UTC', 'America/New_York', 'Europe/London', 'Asia/Kolkata', 'Asia/Tokyo', 'Australia/Sydney'], src = (tool.preset && tool.preset.src) || local, when = wallStr(Date.now(), src), timer = null; if (tool.preset && tool.preset.targets) targets = tool.preset.targets.slice();
+  const params = new URLSearchParams(location.search);
+  const catalogFrom = TIME_ZONE_ALIASES[(params.get('fromZone') || '').trim().toLowerCase()];
+  const catalogTo = TIME_ZONE_ALIASES[(params.get('toZone') || '').trim().toLowerCase()];
+  const local = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'; let tab = 'zones', targets = ['UTC', 'America/New_York', 'Europe/London', 'Asia/Kolkata', 'Asia/Tokyo', 'Australia/Sydney'], src = catalogFrom || (tool.preset && tool.preset.src) || local, when = wallStr(Date.now(), src), timer = null; if (catalogTo) targets = [catalogTo]; else if (tool.preset && tool.preset.targets) targets = tool.preset.targets.slice();
   const tabs = h('div', { class: 'chips' }), body = h('div', { style: 'margin-top:14px' }), dl = h('datalist', { id: 'tzl' }, zones.map(z => h('option', { value: z })));
   const draw = () => { if (timer) { clearInterval(timer); timer = null; } tabs.replaceChildren(...[['zones', 'Time zones'], ['stamp', 'Unix timestamp'], ['dur', 'Duration']].map(([k, l]) => h('button', { class: 'chip' + (k === tab ? ' on' : ''), onclick: () => { tab = k; draw(); } }, l))); (tab === 'zones' ? zonesView : tab === 'stamp' ? stampView : durView)(); };
   const zonesView = () => {

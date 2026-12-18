@@ -90,6 +90,11 @@ function router() {
   }
   const V = { unit: renderUnit, time: renderTime, zip: renderZip, flip: x => renderEditor(x, COLOR_CFG), resize: x => renderEditor(x, RESIZE_CFG), bgrm: x => renderEditor(x, BG_CFG), round: x => renderEditor(x, ROUND_CFG), crop: renderCropper, paint: renderPaint, ...EXTRA_VIEWS };
   if (t.view) { if (!V[t.view]) { app.replaceChildren(h('div', { class: 'card pad' }, 'This tool is not available in this build.')); return; } V[t.view](t); } else renderTool(t);
+  if (params.has('catalogFrom') && params.has('catalogTo')) {
+    app.prepend(h('div', { class: 'note' }, `The catalog lists ${params.get('catalogFrom')} to ${params.get('catalogTo')}, but this pair is not available as a direct preset yet. Choose from the formats supported by this converter.`));
+  } else if (params.get('catalogType') === 'converter' && params.get('catalogName') && params.get('catalogName').toLowerCase() !== t.name.toLowerCase()) {
+    app.prepend(h('div', { class: 'note' }, `Showing the available converter for ${params.get('catalogName')}. Choose a supported format to convert.`));
+  }
   if (PAGE_TOOL) app.querySelectorAll(':scope > .crumb, :scope > h1.tt, :scope > .sub').forEach(n => n.remove()); /* the static page already shows the breadcrumb, h1 and intro */
 }
 function initHome() {

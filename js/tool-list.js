@@ -6,7 +6,7 @@ const catalogCount = document.querySelector('#catalogCount');
 const catalogList = document.querySelector('#toolCatalog');
 const catalogMore = document.querySelector('#catalogMore');
 const catalogError = document.querySelector('#catalogError');
-const PAGE_SIZE = 100;
+const PAGE_SIZE = Number(document.body.dataset.catalogPageSize) || 100;
 const toolPageIds = new Set(TOOLS.map(tool => tool.id));
 const exactConverterPages = {
   archive: 'archive-converter',
@@ -91,7 +91,7 @@ for (const [symbol, aliases] of Object.entries(unitSynonyms)) {
   const unit = Object.entries(UNITS).flatMap(([category, units]) => units.filter(entry => entry.s === symbol).map(entry => ({ category, entry })))[0];
   if (unit) for (const alias of aliases) registerUnitAlias(unit.category, unit.entry, alias);
 }
-const timeZoneNames = new Set('acst aest bst cest cet cst cdt eat edt eest eet est gmt ist jst mest mst mdt pst pdt utc west china standard time cuba daylight time cuba standard time irish standard time israel standard time philippine standard time'.split(/\s+/).map(unitKey));
+const timeZoneNames = new Set(Object.keys(TIME_ZONE_ALIASES).map(unitKey));
 const rootPages = new Set(['about', 'privacy', 'terms']);
 let entries = [], matches = [], visibleCount = 0;
 
@@ -149,13 +149,17 @@ function conversionHref(name) {
   const [, from, to] = pair;
   const directPage = slugify(name);
   if (toolPageIds.has(directPage)) return `tools/${directPage}.html`;
+  if (timeZoneNames.has(unitKey(from)) || timeZoneNames.has(unitKey(to)) || /(?:standard|daylight) time/i.test(name)) {
+    const params = new URLSearchParams({ fromZone: from, toZone: to });
+    return `tools/time-converter.html?${params}`;
+  }
   const unitHref = unitPairHref(from, to);
   if (unitHref) return unitHref;
   const mediaHref = mediaPairHref(from, to);
   if (mediaHref) return mediaHref;
-  if (timeZoneNames.has(unitKey(from)) || timeZoneNames.has(unitKey(to)) || /(?:standard|daylight) time/i.test(name)) return 'tools/time-converter.html';
   const family = converterFamily(from) || converterFamily(to);
-  return family ? `tools/${family}.html` : 'tools/unit-converter.html';
+  const params = new URLSearchParams({ catalogFrom: from, catalogTo: to });
+  return `tools/${family || 'unit-converter'}.html?${params}`;
 }
 
 function otherHref(name) {
@@ -197,9 +201,14 @@ function otherHref(name) {
 }
 
 function catalogHref(row) {
-  if (row.type === 'converter') return converterHref(row.name);
-  if (row.type === 'conversion') return conversionHref(row.name);
-  return otherHref(row.name);
+  const href = row.type === 'converter' ? converterHref(row.name)
+    : row.type === 'conversion' ? conversionHref(row.name)
+      : otherHref(row.name);
+  const [path, search = ''] = href.split('?');
+  const params = new URLSearchParams(search);
+  params.set('catalogName', row.name);
+  params.set('catalogType', row.type);
+  return `${path}?${params}`;
 }
 
 function appendCatalogRows() {
